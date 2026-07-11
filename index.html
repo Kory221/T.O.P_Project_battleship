@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battleship by Kory</title>
+<script defer src="main.js"></script></head>
+<body>
+    <h1>Battleship by Kory</h1>
+    <div class="head">
+        <div>
+            <button id="play-round-btn">Play round</button>
+        </div>
+        <div id = "board" class="turns"> Turns & winner will be displayed here.</div>
+        <div>
+            "X" : Valid attack
+                <br>
+                "*" : Missed attack
+        
+        </div>
+    </div>
+
+    <div id="grids-container">
+        <div id="player1-div">
+            <h2>Player1's grid</h2>
+            <div class="y"></div>
+            <div id="grid-1" class="grids"></div>
+            <div class="x"></div>
+        </div>
+        <div class="ship-types">
+            <span>Carrier : X X X X X</span>
+            <span>Battleship : X X X X</span>
+            <span>Cruiser : X X X</span>
+            <span>Submarine : X X X</span>
+            <span>Destroyer : X X</span>
+        </div>
+        <div id="player2-div">
+            <h2>Player2's grid</h2>
+            <div class="y"></div>
+            <div id="grid-2" class="grids"></div>
+            <div class="x"></div>
+        </div>
+    </div>  
+    
+    <dialog id="player1-dialog">
+        <div class="instructions">
+            Enter the starting coordinate (x, y) and choose a direction (horizontal or vertical) for each ship.
+            <br><br><b>Example: A length 3 ship placed at (4, 5) horizontally occupies (4,5), (5,5) and (6,5).</b>
+            <br> <br>A ship cannot overlap another ship.
+        </div>
+        <form>
+            <p class="player-choice player1-choice">Player1 choices</p>
+            <div class="form-ship">
+                <span>Carrier (5 cases)</span>
+                <select name="carrier1-x" id="carrier1-x" required>
+                    <option value="">choose x</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="carrier1-y" id="carrier1-y" required>
+                    <option value="">choose y</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="carrier1-direction" id="carrier1-direction" required>
+                    <option value="">direction</option>
+                    <option value="horizontal">horizontal</option>
+                    <option value="vertical">vertical</option>
+                </select>
+            </div>
+
+            <div class="form-ship">
+                <span>Battleship (4 cases)</span>
+                <select name="battleship1-x" id="battleship1-x" required>
+                    <option value="">choose x</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="battleship1-y" id="battleship1-y" required>
+                    <option value="">choose y</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="battleship1-direction" id="battleship1-direction" required>
+                    <option value="">direction</option>
+                    <option value="horizontal">horizontal</option>
+                    <option value="vertical">vertical</option>
+                </select>
+            </div>
+            <div class="form-ship">
+                <span>Cruiser (3 cases)</span>
+                <select name="cruiser1-x" id="cruiser1-x" required>
+                    <option value="">choose x</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="cruiser1-y" id="cruiser1-y" required>
+                    <option value="">choose y</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="cruiser1-direction" id="cruiser1-direction" required>
+                    <option value="">direction</option>
+                    <option value="horizontal">horizontal</option>
+                    <option value="vertical">vertical</option>
+                </select>
+            </div>
+            <div class="form-ship">
+                <span>Submarine (3 cases)</span>
+                <select name="submarine1-x" id="submarine1-x" required>
+                    <option value="">choose x</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="submarine1-y" id="submarine1-y" required>
+                    <option value="">choose y</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="submarine1-direction" id="submarine1-direction" required>
+                    <option value="">direction</option>
+                    <option value="horizontal">horizontal</option>
+                    <option value="vertical">vertical</option>
+                </select>
+            </div>
+            <div class="form-ship">
+                <span>Destroyer (2 cases)</span>
+                <select name="destroyer1-x" id="destroyer1-x" required>
+                    <option value="">choose x</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="destroyer1-y" id="destroyer1-y" required>
+                    <option value="">choose y</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="destroyer1-direction" id="destroyer1-direction" required>
+                    <option value="">direction</option>
+                    <option value="horizontal">horizontal</option>
+                    <option value="vertical">vertical</option>
+                </select>
+            </div>
+            <div class="btn-form-div" id="btn-div1"></div>
+        </form>
+    </dialog>
+
+    <dialog id="player2-dialog">
+        <div class="instructions">
+             Enter the starting coordinate (x, y) and choose a direction (horizontal or vertical) for each ship.
+            <br><br><b>Example: A length 3 ship placed at (4, 5) horizontally occupies (4,5), (5,5) and (6,5).</b>
+            <br> <br>A ship cannot overlap another ship.
+        </div>
+        <form>
+            <p class="player-choice player2-choice">Player2 choices</p>
+            <div class="form-ship">
+                <span>Carrier (5 cases)</span>
+                <select name="carrier2-x" id="carrier2-x" required>
+                    <option value="">choose x</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="carrier2-y" id="carrier2-y" required>
+                    <option value="">choose y</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="carrier2-direction" id="carrier2-direction" required>
+                    <option value="">direction</option>
+                    <option value="horizontal">horizontal</option>
+                    <option value="vertical">vertical</option>
+                </select>
+            </div>
+
+            <div class="form-ship">
+                <span>Battleship (4 cases)</span>
+                <select name="battleship2-x" id="battleship2-x" required>
+                    <option value="">choose x</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="battleship2-y" id="battleship2-y" required>
+                    <option value="">choose y</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="battleship2-direction" id="battleship2-direction" required>
+                    <option value="">direction</option>
+                    <option value="horizontal">horizontal</option>
+                    <option value="vertical">vertical</option>
+                </select>
+            </div>
+            <div class="form-ship">
+                <span>Cruiser (3 cases)</span>
+                <select name="cruiser2-x" id="cruiser2-x" required>
+                    <option value="">choose x</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="cruiser2-y" id="cruiser2-y" required>
+                    <option value="">choose y</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="cruiser2-direction" id="cruiser2-direction" required>
+                    <option value="">direction</option>
+                    <option value="horizontal">horizontal</option>
+                    <option value="vertical">vertical</option>
+                </select>
+            </div>
+            <div class="form-ship">
+                <span>Submarine (3 cases)</span>
+                <select name="submarine2-x" id="submarine2-x" required>
+                    <option value="">choose x</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="submarine2-y" id="submarine2-y" required>
+                    <option value="">choose y</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="submarine2-direction" id="submarine2-direction" required>
+                    <option value="">direction</option>
+                    <option value="horizontal">horizontal</option>
+                    <option value="vertical">vertical</option>
+                </select>
+            </div>
+            <div class="form-ship">
+                <span>Destroyer (2 cases)</span>
+                <select name="destroyer2-x" id="destroyer2-x" required>
+                    <option value="">choose x</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="destroyer2-y" id="destroyer2-y" required>
+                    <option value="">choose y</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+                <select name="destroyer2-direction" id="destroyer2-direction" required>
+                    <option value="">direction</option>
+                    <option value="horizontal">horizontal</option>
+                    <option value="vertical">vertical</option>
+                </select>
+            </div>
+            <div class="btn-form-div" id="btn-div2"></div>
+        </form>
+    </dialog>
+</body>
+</html>
